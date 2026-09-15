@@ -4,12 +4,14 @@ import { NewTest, Materia, ExamenCategoria, Profesor } from '../../types/databas
 import { useState, useEffect } from "react";
 import { createExam , obtenerMaterias, obtenerCategorias, obtenerProfesores } from "@/lib/actions";
 import ExerciseForm from './ExerciseForm';
+import { Button } from '../shared/Button';
 
 export default function NewTestForm() {
+
   const INITIAL: NewTest = {
     año: new Date().getFullYear(),
     descripcion: "",
-    id_materia: "",
+    id_materia: "", 
     id_categoria: 1,
     id_profesor: "",
   }
@@ -71,9 +73,10 @@ export default function NewTestForm() {
         
         <DataListField label={"Profesor:"} name="id_profesor" value={form.id_profesor} list="profesores-list" id="profesor" options={profesores.map((m)=> ({label: m.nombre, value: m.id_profesor}))} placeholder={"Seleccionar profesor..."} onChange={handleChange}/>
       
-        <button type="submit" className="bg-primary shadow-bs1 border-2 border-t-violet-400 border-l-violet-400 border-b-violet-900 border-r-violet-900  text-t1 font-font1 text-2xl cursor-pointer py-1 px-5 rounded-sm hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-10">
+
+        <Button type="submit" className="bg-primary border-2 border-t-violet-400 border-l-violet-400 border-b-violet-900 border-r-violet-900 text-t1 hover:bg-primary-dark disabled:cursor-not-allowed">
           Crear Examen
-        </button>
+        </Button>
         <p className="text-error font-font1 text-2xl">{error ?? ""}</p>
       </form>
       

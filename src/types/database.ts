@@ -73,4 +73,4 @@ export interface Especialidad {
 
 export type NewExercise = Omit<Exercise, "created_at">;
 
-export type NewTest = Omit<Test, "id_examen">;
+export type NewTest = Omit<Test, "id_examen" | "examen_categoria" | "profesor" >;

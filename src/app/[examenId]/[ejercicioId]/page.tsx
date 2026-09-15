@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { MarkdownViewer } from "@/components/shared/MarkdownViewer";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Comment from "@/components/shared/comment";
+import Comment from "@/components/shared/Comment";
 import Link from "next/link";
 
 interface Ejercicio {

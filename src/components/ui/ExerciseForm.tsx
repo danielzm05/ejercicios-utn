@@ -4,6 +4,7 @@ import { useState } from "react";
 import { NewExercise, Test } from "@/types/database";
 import { createExercises } from "@/lib/actions";
 import { InputField, TextAreaField } from '../shared/FormComponents';
+import { Button } from '../shared/Button';
 interface FormProps {
   id_examen: string;
 }
@@ -58,9 +59,9 @@ export default function ExerciseForm({id_examen}:FormProps) {
           <TextAreaField label={"Consigna:"} rows={4} id="consigna" name="consigna" value={form.consigna} onChange={handleChange} required  />
             <InputField label={"Respuesta:"} type="text" name="respuesta" value={form.respuesta} id="respuesta" onChange={handleChange} />
           <InputField label={"Link Video:"} type="text" name="video" value={form.video} id="video" onChange={handleChange} placeholder="https://youtube.com/watch?v=..." />
-          <button className="bg-gray-600 cursor-pointer text-white py-2 px-4 rounded-lg hover:bg-primary-dark" type="submit">
+          <Button className="bg-gray-600 cursor-pointer text-white py-2 px-4 rounded-lg hover:bg-primary-dark" type="submit">
             Añadir ejercicio
-          </button>
+          </Button>
           
         </form>
         
@@ -82,9 +83,9 @@ export default function ExerciseForm({id_examen}:FormProps) {
         </section>
         <footer className="col-span-full flex justify-between items-center">
           <p className="text-red-900">{error ?? ""}</p>
-          <button disabled={!bulk.length} className="bg-blue-400 cursor-pointer text-white py-2 px-4 rounded-lg hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-10" onClick={()=>handleCreate(bulk)}>
+          <Button disabled={!bulk.length} className="bg-blue-400 cursor-pointer text-white py-2 px-4 rounded-lg hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-10" onClick={()=>handleCreate(bulk)}>
             Crear ejercicios
-          </button>
+          </Button>
         </footer>
       </section>
   )
