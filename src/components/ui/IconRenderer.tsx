@@ -1,5 +1,4 @@
 import {
-  Code,
   BookText,
   User2,
   CheckCircle2,

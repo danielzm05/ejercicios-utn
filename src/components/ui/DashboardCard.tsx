@@ -1,5 +1,5 @@
 import React from 'react'
-import { UsersRound, ChartSpline  } from 'lucide-react';
+import { UsersRound } from 'lucide-react';
 
 interface DashboardCardProps {
   title: string;

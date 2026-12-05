@@ -1,8 +1,4 @@
-type Props = {
-  params: Promise<{ materiaCod: string }>;
-};
-
-export default function Page({ params }: Props) {
+export default function Page() {
   return (
     <>
     </>

@@ -12,10 +12,10 @@ export default async function Page() {
   if (error) return <p>Error al cargar materias</p>
 
   return (
-    <main className="h-full flex flex-col gap-10 justify-left py-20 px-10">
+    <main className="min-h-screen flex flex-col gap-10 justify-left pt-20 px-10">
       <h1 className="font-font1 text-text-1 text-6xl">Materias</h1>
 
-      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 auto-rows-fr">
+      <div className="min-h-[80vh] grid gap-7 grid-cols-1 sm:grid-cols-2 auto-rows-fr">
         {materias?.map((materia: Materia) => (
           <MateriaCard key={materia.id_materia} acronym={materia.acronimo} title={materia.nombre} level={materia.nivel} colorBg={materia.color_bg} colorBorder={materia.color_border} icon_name={materia.icon_name}/>
         ))}

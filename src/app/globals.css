@@ -1,24 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #111218;
-  --card: #1e212b;
-  --card2: #181b23;
-  --primary: #623CEA;
+  --background: #FAF9F7;
+  --card: #F5F4F5;
+  --card2: #E2DFE2;
+  --primary: #4C956C;
 
-  --error: #93032e;
-  --success: #00a676;
-  --border1: #545C78;
+  --error: #7B0828;
+  --success: #4C956C;
+  --border1: #112A46;
   --border2: #6B7698;
-  --hover: #343c53;
-  --t1: #fff;
+  --hover: rgb(239, 236, 230);
+  --t1: #112A46;
   --t2: #9098B2;
+  --shadow: rgb(239, 236, 230);
+}
+
+@media (prefers-color-scheme: dark){
+  :root {
+    --background: #111218;
+    --card: #1e212b;
+    --card2: #181b23;
+    --primary: #623CEA;
+
+    --error: #93032e;
+    --success: #00a676;
+    --border1: #545C78;
+    --border2: #6B7698;
+    --hover: #343c53;
+    --t1: #fff;
+    --t2: #9098B2;
+    --shadow: #000000;
+  }
 }
 
 @theme inline {
-  --text-shadow-h1: 2px 2px 0; 
-  --text-shadow-h2: 5px 5px 0;
-  --shadow-bs1: 6px 6px #000000;
+  --text-shadow-h1: 2px 2px 0 var(--shadow); 
+  --text-shadow-h2: 5px 5px 0 var(--shadow);
+  --shadow-bs1: 6px 6px var(--shadow);
   --color-background: var(--background);
   --color-card: var(--card);
   --color-card2: var(--card2);
@@ -30,13 +49,13 @@
   --color-hover: var(--hover);
   --color-t1: var(--t1);
   --color-t2: var(--t2);
-  --font-font1: var(--font-pixel1);
-  --font-font2: var(--font-mono);
+  --font-font1: var(--font-young);
+  --font-font2: var(--font-inter);
+  --font-sans: var(--font-inter);
 }
-
 
 body {
   background: var(--background);
   color: var(--t1);
-  font-family: var(--font-pixel1) var(--font-mono), sans-serif;
+  font-family: var(--font-young), var(--font-inter), sans-serif;
 }

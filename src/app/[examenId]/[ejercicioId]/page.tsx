@@ -1,7 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { MarkdownViewer } from "@/components/shared/MarkdownViewer";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Comment from "@/components/shared/Comment";
 import Link from "next/link";
 
 interface Ejercicio {
@@ -80,6 +79,10 @@ export default async function Page({ params }: PageProps) {
         </section>
 
         <footer className="flex justify-end items-center">
+          <label htmlFor="check-ejercicio" className="flex items-center gap-2 font-font1 text-2xl text-t2 px-5 py-3 cursor-pointer">
+            <input type="checkbox" name="check-ejercicio" id="check-ejercicio" title="Marcar como completado" className="h-5 w-5 rounded-none accent-success"/>
+            Completado
+          </label>
 
           {prevEjercicio &&
             <Link href={`/${examenId}/${prevEjercicio.id_ejercicio}`} title={`Ejercicio ${ejercicioIndex}`} className="p-3 text-t2 ">

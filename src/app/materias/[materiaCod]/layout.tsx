@@ -16,10 +16,11 @@ export default function MateriaLayout({ params, children }: Props) {
   const [materia, setMateria] = useState<Materia | null>(null);
 
   const pathname = usePathname();
-  const supabase = createClient();
   const { materiaCod } = React.use(params);
 
   useEffect(() => {
+    const supabase = createClient();
+
     async function getMateria(id: string) {
       try {
         const { data, error } = await supabase.from("materia").select("*").eq("acronimo", id).single();
@@ -36,6 +37,7 @@ export default function MateriaLayout({ params, children }: Props) {
 
   const tabs = [
     { label: "Exámenes", href: `/materias/${materiaCod}/examenes` },
+    { label: "Ejercicios", href: `/materias/${materiaCod}/ejercicios` },
     { label: "Recursos", href: `/materias/${materiaCod}/recursos` },
   ];
 

@@ -1,7 +1,7 @@
 'use client'
 import { MarkdownViewer } from "@/components/shared/MarkdownViewer";
 import { useState } from "react";
-import { NewExercise, Test } from "@/types/database";
+import { NewExercise } from "@/types/database";
 import { createExercises } from "@/lib/actions";
 import { InputField, TextAreaField } from '../shared/FormComponents';
 import { Button } from '../shared/Button';
@@ -36,7 +36,7 @@ export default function ExerciseForm({id_examen}:FormProps) {
   
   const handleCreate = async (bulk:NewExercise[]) => {
     try {
-      const data = await createExercises(bulk);
+      await createExercises(bulk);
       setBulk([]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error desconocido");

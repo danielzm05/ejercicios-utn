@@ -1,13 +1,13 @@
-import { Jersey_10, IBM_Plex_Mono } from 'next/font/google'
+import { Young_Serif, Inter } from 'next/font/google'
  
-export const pixelFont1 = Jersey_10({
+export const pixelFont1 = Young_Serif({
   weight: "400",
   subsets: ["latin"],
-  variable: '--font-pixel1'
+  variable: '--font-young'
 })
 
-export const plexMono = IBM_Plex_Mono({
+export const interFont = Inter({
   weight: "400",
   subsets: ["latin"],
-  variable: '--font-mono'
+  variable: '--font-inter'
 })
