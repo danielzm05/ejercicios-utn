@@ -6,7 +6,7 @@ interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement>{
 
 export function Label({ htmlFor, children, className }: LabelProps) {
   return (
-    <label htmlFor={htmlFor} className={`flex flex-col gap-1 text-2xl font-font1 text-t2 ${className}`}>
+    <label htmlFor={htmlFor} className={`w-full flex flex-col gap-1 text-base font-font2 text-t2 ${className}`}>
       {children}
       
     </label>
@@ -59,13 +59,13 @@ export function SelectField({ label, required, id, placeholder, options, ...prop
         id={id}
         required={required}
         {...props}
-        className="w-full text-t1 font-font2 text-base px-2 rounded-sm border-2 border-border1 bg-background outline-primary"
+        className="w-full text-t1 font-font2 text-base py-1 px-2 rounded-sm border-2 border-border1 bg-background outline-primary"
       >
         <option value="" disabled>
           {placeholder}
         </option>
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value}>
+          <option key={opt.value} value={opt.value} className='font-font2'>
             {opt.label}
           </option>
         ))}

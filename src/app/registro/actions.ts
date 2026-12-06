@@ -10,14 +10,21 @@ export async function signup(formData: FormData) {
   const data = {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
+    options: {
+      data: {
+        nombre: formData.get('nombre') as string,
+        carrera: formData.get('carrera') as string,
+      }
+    }
   }
 
   const { error } = await supabase.auth.signUp(data)
 
   if (error) {
+    console.log(error)
     redirect('/error')
   }
 
   revalidatePath('/', 'layout')
-  redirect('/account')
+  redirect('/cuenta')
 }
