@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isNotFoundError } from "@/lib/supabase/errors";
 import { MarkdownViewer } from "@/components/shared/MarkdownViewer";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -37,14 +39,19 @@ export default async function Page({ params }: PageProps) {
 
   const { data: examen, error } = await supabase.from("examen").select("*, examen_categoria(*), ejercicio(*)").eq("id_examen", examenId).single<Examen>();
 
-  if (error || !examen) {
+  if (isNotFoundError(error) || !examen) {
+    notFound();
+  }
+
+  if (error) {
+    console.error("Error al cargar el ejercicio:", error);
     return <p>Error al cargar el ejercicio</p>;
   }
 
   const ejercicioIndex = examen.ejercicio.findIndex((e) => e.id_ejercicio === ejercicioId);
 
   if (ejercicioIndex === -1) {
-    return <p>Ejercicio no encontrado</p>;
+    notFound();
   }
 
   const ejercicio = examen.ejercicio[ejercicioIndex];

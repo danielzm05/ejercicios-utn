@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 
 export type LoginState = {
   error: string | null
+  email: string
 }
 
 const errorMessages: Record<string, string> = {
@@ -34,7 +35,7 @@ export async function login(
   const password = String(formData.get('password') ?? '')
 
   if (!email || !password) {
-    return { error: 'Completá email y contraseña.' }
+    return { error: 'Completá email y contraseña.', email }
   }
 
   const { error } = await supabase.auth.signInWithPassword({ email, password })
@@ -46,6 +47,7 @@ export async function login(
       error:
         errorMessages[error.code ?? ''] ??
         'No pudimos iniciar sesión. Intentá de nuevo.',
+      email,
     }
   }
 

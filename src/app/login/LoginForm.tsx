@@ -6,7 +6,7 @@ import { InputField } from '@/components/shared/FormComponents'
 import { Button } from '@/components/shared/Button'
 import { login, type LoginState } from './actions'
 
-const initialState: LoginState = { error: null }
+const initialState: LoginState = { error: null, email: '' }
 
 export function LoginForm() {
   const [state, formAction, pending] = useActionState(login, initialState)
@@ -16,7 +16,7 @@ export function LoginForm() {
       className="flex flex-col items-center gap-4 bg-card p-10 rounded-lg shadow-bs1 border-border1 border-2"
       action={formAction}
     >
-      <h1 className="font-font1 text-5xl">Iniciar Sesión</h1>
+      <h1 className="font-font1 text-3xl">Iniciar Sesión</h1>
 
       <InputField
         id="email"
@@ -25,6 +25,7 @@ export function LoginForm() {
         type="email"
         required
         placeholder="usuario@frba.utn.edu.ar"
+        defaultValue={state.email}
       />
       <InputField
         id="password"
@@ -48,12 +49,20 @@ export function LoginForm() {
         {pending ? 'Ingresando…' : 'Ingresar'}
       </Button>
 
-      <Link
-        href="/registro"
-        className="text-sm font-font2 text-t2 hover:underline"
-      >
-        ¿No tenés cuenta? Regístrate
-      </Link>
+      <div className="w-full flex justify-between items-center gap-8">
+        <Link
+          href="/recuperar-contraseña"
+          className="text-sm text-left font-font2 text-t2 hover:underline"
+        >
+          Olvidé mi contraseña
+        </Link>
+        <Link
+          href="/registro"
+          className="text-sm font-font2 text-t2 hover:underline"
+        >
+          ¿No tenés cuenta? Regístrate
+        </Link>
+      </div>
     </form>
   )
 }

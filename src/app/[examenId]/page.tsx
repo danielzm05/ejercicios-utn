@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isNotFoundError } from "@/lib/supabase/errors";
 import EjercicioLink from "@/components/ui/EjercicioLink";
 
 export default async function page({ params }: { params: { examenId: string } }) {
@@ -11,6 +13,10 @@ export default async function page({ params }: { params: { examenId: string } })
     .order("created_at", { referencedTable: "ejercicio", ascending: true })
     .eq("id_examen", examenId)
     .single();
+
+  if (isNotFoundError(error) || !examen) {
+    notFound();
+  }
 
   if (error) {
     console.error("Error al cargar el examen:", error);
