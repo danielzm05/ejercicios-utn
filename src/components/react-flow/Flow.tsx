@@ -1,44 +1,20 @@
 "use client";
-import {
-  ReactFlow,
-  Controls,
-  Background,
-  BackgroundVariant,
-  type Edge,
-  type EdgeChangeset,
-  type NodeChangeset,
-  type NodeTypes,
-} from "@xyflow/react";
+import { ReactFlow, Controls, Background, BackgroundVariant, type Edge, type EdgeChangeset, type NodeChangeset, type NodeTypes } from "@xyflow/react";
 import { useState, useCallback } from "react";
 import CustomNode from "./CustomNode";
-import type { TextNode } from "@/app/types/types";
-
+import type { TextNode } from "@/types/react-flow";
 
 const nodeTypes = {
   custom: CustomNode,
 } satisfies NodeTypes;
 
-export function Flow({
-  initialNodes,
-  initialEdges,
-}: {
-  initialNodes?: TextNode[];
-  initialEdges?: Edge[];
-}) {
+export function Flow({ initialNodes, initialEdges }: { initialNodes?: TextNode[]; initialEdges?: Edge[] }) {
   const [nodes, setNodes] = useState<TextNode[]>(initialNodes ?? []);
   const [edges, setEdges] = useState<Edge[]>(initialEdges ?? []);
 
-  const onNodesChange = useCallback(
-    (changes: NodeChangeset<TextNode>) =>
-      setNodes((nodesSnapshot) => changes.applyTo(nodesSnapshot)),
-    [],
-  );
+  const onNodesChange = useCallback((changes: NodeChangeset<TextNode>) => setNodes((nodesSnapshot) => changes.applyTo(nodesSnapshot)), []);
 
-  const onEdgesChange = useCallback(
-    (changes: EdgeChangeset<Edge>) =>
-      setEdges((edgesSnapshot) => changes.applyTo(edgesSnapshot)),
-    [],
-  );
+  const onEdgesChange = useCallback((changes: EdgeChangeset<Edge>) => setEdges((edgesSnapshot) => changes.applyTo(edgesSnapshot)), []);
 
   return (
     <div className="h-[80vh] w-full">
@@ -56,7 +32,7 @@ export function Flow({
         panOnDrag={false}
       >
         <Controls />
-        <Background className="bg-background"  variant={BackgroundVariant.Lines}/>
+        <Background className="bg-background" variant={BackgroundVariant.Lines} />
       </ReactFlow>
     </div>
   );

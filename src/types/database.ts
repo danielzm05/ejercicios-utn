@@ -17,6 +17,7 @@ export interface Materia {
   color_bg: string;
   color_border: string;
   acronimo: string;
+  hasRoadmap: boolean;
   id_especialidad: string;
 }
 

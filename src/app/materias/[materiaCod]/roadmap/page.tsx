@@ -1,27 +1,36 @@
 import { Flow } from "@/components/react-flow/Flow";
 import { layoutRoadmap } from "@/lib/dagre-layout";
-import type { TextNode } from "@/app/types/types";
+import type { TextNode } from "@/types/react-flow";
 import type { Edge } from "@xyflow/react";
-import { createClient } from '@/lib/supabase/server'
+import { createClient } from "@/lib/supabase/server";
+
+type FlowData = {
+  nodes: TextNode[];
+  edges: Edge[];
+};
 
 type Props = {
   params: Promise<{ materiaCod: string }>;
 };
 
-const nodes: TextNode[] = [
-  { id: "inicio", type: "custom", position: { x: 0, y: 0 }, data: { text: "Inicio" } },
-  { id: "u1", type: "custom", position: { x: 0, y: 0 }, data: { text: "Unidad 1 · Fundamentos" } },
-  { id: "u1.1", type: "custom", position: { x: 0, y: 0 }, data: { text: "Unidad 1.1 · Fundamentos" } },
-];
+export default async function Page({ params }: Props) {
+  const { materiaCod } = await params;
 
-const edges: Edge[] = [
-  { id: "e-inicio-u1", source: "inicio", target: "u1", type: "step" },
-  { id: "e-inicio-u1.1", source: "inicio", target: "u1.1", type: "step" },
-];
+  const supabase = await createClient();
+  const { data } = supabase.storage.from("roadmaps").getPublicUrl(`${materiaCod}.json`);
 
-export default function Page() {
+  const response = await fetch(data.publicUrl);
 
-  const layouted = layoutRoadmap(nodes, edges);
+  if (!response.ok) {
+    return (
+      <section className="flex flex-col w-full">
+        <p className="text-sm text-red-600">No se pudo cargar el roadmap (HTTP {response.status}).</p>
+      </section>
+    );
+  }
+
+  const flowData: FlowData = await response.json();
+  const layouted = layoutRoadmap(flowData.nodes, flowData.edges);
 
   return (
     <section className="flex flex-col w-full">

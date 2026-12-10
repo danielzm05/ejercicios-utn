@@ -8,7 +8,6 @@ type Props = {
 
 export default async function Page({ params }: Props) {
   const { materiaCod } = await params;
-  
 
   const supabase = await createClient();
 
