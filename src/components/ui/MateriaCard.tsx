@@ -1,7 +1,6 @@
 'use client'
 import Link from "next/link";
 import {IconRenderer, ICON_MAP} from "./IconRenderer";
-import { usePathname } from "next/dist/client/components/navigation";
 interface MateriaCardProps {
   acronym: string;
   title: string;
@@ -12,10 +11,9 @@ interface MateriaCardProps {
 }
 
 function MateriaCard({ acronym, title, level, colorBg, colorBorder, icon_name }: MateriaCardProps) {
-  const pathname = usePathname();
 
   return (
-    <Link href={`${pathname}/${acronym}/examenes`}>
+    <Link href={`materias/${acronym}/examenes`}>
       <article className="bg-card rounded-sm px-6 h-full flex items-center gap-6 border-2 border-border1 shadow-bs1">
           <span className={`w-12 h-12 p-1 flex justify-center items-center outline-2 rounded-xs border-t-2 border-l-2 border-black`} style={{backgroundColor: colorBg, outlineColor: colorBorder}}>
             <IconRenderer iconName={icon_name} size={40} color={colorBorder} />

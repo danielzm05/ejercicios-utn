@@ -39,6 +39,7 @@ export default function MateriaLayout({ params, children }: Props) {
     { label: "Exámenes", href: `/materias/${materiaCod}/examenes` },
     { label: "Ejercicios", href: `/materias/${materiaCod}/ejercicios` },
     { label: "Recursos", href: `/materias/${materiaCod}/recursos` },
+    { label: "Roadmap", href: `/materias/${materiaCod}/roadmap` },
   ];
 
   return (
@@ -50,11 +51,11 @@ export default function MateriaLayout({ params, children }: Props) {
           </span>
           <span>
             <h1 className="font-font1 text-t1 text-3xl sm:text-5xl">{materia?.nombre}</h1>
-            <span className="font-font1 text-t2">Estudiantes cursando:</span>
+            <span className="font-font2 text-t2">Estudiantes cursando:</span>
           </span>
         </div>
 
-        <div className="flex gap-10 *:font-font1 *:text-xl *:uppercase *:hover:underline">
+        <div className="flex gap-10 *:font-font2 *:text-base *:hover:underline">
           {tabs.map((t) => {
 
           const isActive = pathname === t.href;

@@ -2,7 +2,6 @@ import { createClient } from "@/lib/supabase/server";
 import { ExamenCard } from "@/components/ui/ExamenCard";
 import { Test } from '../../../../types/database';
 
-
 type Props = {
   params: Promise<{ materiaCod: string }>;
 };
