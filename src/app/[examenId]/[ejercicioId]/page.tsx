@@ -60,13 +60,13 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <main className="h-full flex flex-col gap-10 justify-left py-20 px-8 sm:px-20">
-      <article className="flex flex-col gap-3 bg-card rounded-xl border-2 border-border1 shadow-bs1 sm:text-2xl">
+      <article className="flex flex-col gap-3 bg-card font-font2 rounded-xl border-2 border-border1 shadow-bs1 sm:text-2xl">
         <header className="font-font1">
           <div className="rounded-t-xl font-font1 text-t1 text-3xl px-5 py-1 border-t-6 border-t-amber-50/50 border-b-6 border-b-black/50" style={{backgroundColor: examen.examen_categoria.color}}>
-            <p className="text-t1">Ejercicio {ejercicioIndex+1}</p>
+            <p className="font-font2 font-semibold uppercase text-base text-t1">Ejercicio {ejercicioIndex+1}</p>
           </div>
-          <div className="bg-card2 border-b-2 border-border1 px-5 hover:underline">
-            <Link href={`/${examenId}`} className="text-2xl text-t2">
+          <div className="bg-card2 px-5 py-1">
+            <Link href={`/${examenId}`} className="font-font2 text-base text-t2 uppercase font-semibold hover:underline">
               {examen.examen_categoria.nombre} {examen.año}
             </Link>
           </div>
@@ -86,7 +86,7 @@ export default async function Page({ params }: PageProps) {
         </section>
 
         <footer className="flex justify-end items-center">
-          <label htmlFor="check-ejercicio" className="flex items-center gap-2 font-font1 text-2xl text-t2 px-5 py-3 cursor-pointer">
+          <label htmlFor="check-ejercicio" className="flex items-center gap-2 font-font2 text-base text-t2 px-5 py-3 cursor-pointer">
             <input type="checkbox" name="check-ejercicio" id="check-ejercicio" title="Marcar como completado" className="h-5 w-5 rounded-none accent-success"/>
             Completado
           </label>

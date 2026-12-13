@@ -30,9 +30,9 @@ export default async function page({ params }: { params: { examenId: string } })
   }
 
   return (
-    <main className="h-full flex flex-col gap-10 justify-left p-8 sm:p-20 bg-card2">
+    <main className="h-full flex gap-10 justify-center py-20 px-8 bg-background">
       {examen && (
-        <article className="flex flex-col shadow-bs1 bg-white text-black px-8 p-8">
+        <article className="w-full md:sm:max-w-[60vw] flex flex-col shadow-bs1 bg-white text-black px-8 p-8">
           <header className="flex flex-col justify-center min-h-25 font-font1 uppercase gap-5">
             <span className="text-center text-lg">
               UTN - {examen.materia.nombre} - {examen.examen_categoria.nombre} {examen.año} 

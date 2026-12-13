@@ -18,7 +18,7 @@ export default async function Page({ params }: Props) {
   }
 
   return (
-    <div className="w-full grid grid-cols-1 auto-rows-[100px] sm:auto-rows-[150px] sm:grid-cols-3 gap-5">
+    <div className="w-full grid grid-flow-col auto-cols-min gap-6 px-5 sm:px-10">
       {examen.map((examen: Test) => (
         <ExamenCard
           key={examen.id_examen}

@@ -4,7 +4,7 @@ import type { TextNode } from "@/types/react-flow";
 export default function CustomNode({ data, selected }: NodeProps<TextNode>) {
   return (
     <div
-      className={`nodrag nowheel font-font2 text-base min-w-40 max-w-80 rounded-sm border p-4 text-t1 transition-colors bg-card${
+      className={`nodrag nowheel font-font1 text-base min-w-40 max-w-80 rounded-sm border-2 p-4 text-t1 transition-colors bg-card${
         selected ? "border-blue-500 ring-2 ring-blue-200 dark:ring-blue-900" : " dark:border-zinc-700"
       }`}
     >

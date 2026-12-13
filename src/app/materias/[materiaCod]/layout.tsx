@@ -24,8 +24,8 @@ export default async function MateriaLayout({ params, children }: Props) {
   const materia = data as Materia;
 
   return (
-    <section className="h-full flex flex-col gap-10 justify-left pt-20 px-5 sm:px-10">
-      <header className="flex flex-col gap-5">
+    <section className="h-full flex flex-col gap-10 justify-left pt-20">
+      <header className="flex flex-col gap-15 border-b-2 border-border1 px-5 sm:px-10">
         <div className="flex gap-7 items-center">
           <span
             className="grid content-center bg-card p-3 rounded-xs h-full w-auto outline-3 shadow-bs1"
