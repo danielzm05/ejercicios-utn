@@ -1,9 +1,9 @@
-import { Young_Serif, Inter } from 'next/font/google'
+import { Lora, Inter } from 'next/font/google'
  
-export const pixelFont1 = Young_Serif({
-  weight: "400",
+export const loraFont = Lora({
+    weight: ['400', '700'],
   subsets: ["latin"],
-  variable: '--font-young'
+  variable: '--font-lora'
 })
 
 export const interFont = Inter({

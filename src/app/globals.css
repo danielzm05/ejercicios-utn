@@ -60,5 +60,5 @@
 body {
   background: var(--background);
   color: var(--t1);
-  font-family: var(--font-young), var(--font-inter), sans-serif;
+  font-family: var(--font-lora), var(--font-inter), sans-serif;
 }

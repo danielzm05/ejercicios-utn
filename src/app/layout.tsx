@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { pixelFont1, interFont } from "@/components/ui/fonts";
-import SideNav from "../components/layout/SideNav";
+import { loraFont, interFont } from "@/components/ui/fonts";
+import SideNav from "../components/layout/Header";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${pixelFont1.variable} ${interFont.variable} antialiased`}>
+    <html lang="es" className={`${loraFont.variable} ${interFont.variable} antialiased`}>
       <body className="min-h-screen flex flex-col">
         <SideNav />
         {children}

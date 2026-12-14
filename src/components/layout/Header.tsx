@@ -5,7 +5,7 @@ import { Menu } from "lucide-react";
 import { Button } from "../shared/Button";
 import { useEffect, useRef, useState } from "react";
 
-export default function SideNav() {
+export default function Header () {
   const [isOpen, setIsOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -24,8 +24,10 @@ export default function SideNav() {
   useEffect(() => cancelClose, []);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-2 flex justify-between items-center p-2">
-      <h1 className="uppercase text-xl font-font1 grow text-center"><span className="text-primary font-semibold text-2xl">ⵥ</span> Repositorio UTN</h1>
+    <header className="absolute inset-x-0 top-0 z-2 flex justify-between items-center p-5 ">
+      <Link href="/">
+        <h1 className="text-base font-font1 font-bold uppercase text-t1 hover:text-zinc-300 transition-colors">Repositorio UTN <span className="text-primary">ⵥ</span></h1>
+      </Link>
       <div className="relative" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
         <Button
           type="button"
@@ -34,7 +36,7 @@ export default function SideNav() {
           aria-label="Abrir menú"
           onClick={() => setIsOpen((prev) => !prev)}
         >
-          <Menu size={22} />
+          <Menu size={16} strokeWidth={1.5} />
         </Button>
         {isOpen && (
           <div className="absolute left-full top-full z-2 mt-1 -translate-x-full">
@@ -62,7 +64,7 @@ function NavLinks() {
         <Link
           href={link.href}
           key={link.name}
-          className={`font-font2 text-base py-2 px-6 rounded-sm transition duration-250 delay-100 ease-in-out focus:bg-hover hover:bg-hover ${pathname === link.href ? "bg-hover" : ""}`}
+          className={`font-font2 text-sm py-2 px-6 rounded-sm transition duration-250 delay-100 ease-in-out focus:bg-hover hover:bg-hover ${pathname === link.href ? "bg-hover" : ""}`}
         >
           {link.name}
         </Link>
