@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pixelFont1, interFont } from "@/components/ui/fonts";
-import SideNav from "./SideNav";
+import SideNav from "../components/layout/SideNav";
 import "./globals.css";
 
 export const metadata: Metadata = {

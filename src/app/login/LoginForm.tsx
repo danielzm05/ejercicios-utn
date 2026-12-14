@@ -45,7 +45,7 @@ export function LoginForm() {
         </p>
       )}
 
-      <Button type="submit" disabled={pending} className="mt-5 w-full">
+      <Button type="submit" disabled={pending} className="mt-5 w-full bg-primary">
         {pending ? 'Ingresando…' : 'Ingresar'}
       </Button>
 
